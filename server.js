@@ -192,7 +192,8 @@ const OTP_TTL = 10 * 60e3, OTP_RESEND = 60e3;
 async function deliverCode(dest, code, purpose) {
   try { await mailer.sendCode(dest, code, purpose); } catch (e) {
     console.error('[email] send failed', e.message);
-    throw httpErr(502, 'email_failed');
+    // صاحبة المتجر تشوف السبب التقني (عشان تصلح الإعدادات) — العملاء لا
+    throw httpErr(502, 'email_failed', ADMIN_EMAILS.includes(dest) ? { detail: str(e.message, 200) } : undefined);
   }
 }
 async function createOtp(purpose, dest, payload, channel = 'email') {

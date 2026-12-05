@@ -33,6 +33,7 @@
     let m = I18N[state.lang][k] ? t(k) : t('err_generic');
     if (e && e.error === 'discount_min_total' && e.min) m += ' ' + money(e.min);
     if (e && e.error === 'measurements_invalid' && e.field) m += ` (${t('m_' + e.field)})`;
+    if (e && e.error === 'email_failed' && e.detail) m += ` — ${e.detail}`;
     return m;
   };
   function toast(msg, bad, action) {
