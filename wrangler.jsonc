@@ -5,8 +5,10 @@
 //   SMTP_PASS     – its 16-letter Gmail app password (type: Secret)
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ghazlabayas",
+  "name": "ghazl-store",
   "main": "cloudflare/worker.js",
+  // Public address: ghazl-store.<your-subdomain>.workers.dev
+  "workers_dev": true,
   "compatibility_date": "2025-09-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {

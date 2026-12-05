@@ -35,13 +35,13 @@ There are 5 parts, about 30 minutes in total. A computer is easier than a phone 
 1. In Cloudflare: **Workers & Pages** → **Create** → **Import a repository** (under "Workers").
 2. **Connect GitHub**, allow access to `ghazl-store`, then choose it.
 3. Leave the settings as they are:
-   - Project name: `ghazlabayas`
+   - Project name: `ghazl-store`
    - Deploy command: `npx wrangler deploy`
 4. Press **Deploy** and wait 1–2 minutes.
    If Cloudflare asks you to choose your **workers.dev subdomain**, type something short like `ghazl`. It becomes part of your address.
 
 ## Part 5: Your private settings, 3 minutes
-In Cloudflare: **Workers & Pages** → **ghazlabayas** → **Settings** → **Variables and Secrets** → **Add**:
+In Cloudflare: **Workers & Pages** → **ghazl-store** → **Settings** → **Variables and Secrets** → **Add**:
 
 | Type | Name | Value |
 |---|---|---|
