@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>لوحة التحكم</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<section id="login" class="login" hidden>
+  <div class="box">
+    <button type="button" class="langbtn chip">English</button>
+    <div class="mark">غ</div>
+    <h1 data-t="panel">لوحة التحكم</h1>
+    <p id="loginMsg" class="muted"></p>
+    <div id="loginBtns" class="login-btns"></div>
+  </div>
+</section>
+<section id="dash" class="dash" hidden>
+  <aside class="side">
+    <div class="brand"><span class="mark">غ</span><span><b data-t="brand">غزل</b><small data-t="panel">لوحة التحكم</small></span></div>
+    <nav id="nav">
+      <a data-v="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="home">الرئيسية</span></a>
+      <a data-v="orders"><svg viewBox="0 0 24 24"><path d="M5 7h14l-1 13H6z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span data-t="orders">الطلبات</span><i class="badge" id="nOrders" hidden></i></a>
+      <a data-v="products"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 3 3 2-2 3v10H7V11L5 8l3-2z"/></svg><span data-t="products">المنتجات</span></a>
+      <a data-v="customers"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg><span data-t="customers">العملاء</span></a>
+      <a data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="settings">الإعدادات</span></a>
+    </nav>
+    <div class="side-foot"><button type="button" class="langbtn link">English</button><a href="/" target="_blank" rel="noopener" id="toStore" data-t="view_store">↗ عرض المتجر</a><button class="link" id="logout" data-t="logout">تسجيل الخروج</button></div>
+  </aside>
+  <div class="content">
+    <header class="topbar"><button class="back" id="backBtn" hidden aria-label="رجوع">→</button><b id="title"></b><button type="button" class="langbtn store-link lang-m">English</button><a href="/" target="_blank" rel="noopener" class="store-link" id="toStore2" data-t="store">المتجر ↗</a></header>
+    <div id="modeBanner" class="banner" hidden></div>
+    <main id="view" class="main"></main>
+  </div>
+</section>
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div class="toast" id="toast"></div>
+<script src="/admin.js"></script>
+</body>
+</html>

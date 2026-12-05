@@ -1,0 +1,44 @@
+# Render.com blueprint — Ghazl Abayas store (https://ghazlabayas.com)
+# New → Blueprint → pick this repo. Render reads this file and creates the service.
+services:
+  - type: web
+    name: ghazl-abayas
+    runtime: node
+    plan: starter            # a paid plan is needed for the disk below (orders + photos are kept on it)
+    region: frankfurt        # closest Render region to Bahrain
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/catalog
+    disk:
+      name: ghazl-data
+      mountPath: /var/data
+      sizeGB: 2
+    domains:
+      - ghazlabayas.com
+      - www.ghazlabayas.com
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: PUBLIC_URL
+        value: https://ghazlabayas.com
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: DATA_DIR
+        value: /var/data/data
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: TRUST_PROXY
+        value: "1"
+      # Secrets — Render asks you to type these when you create the blueprint (leave empty to fill later)
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: TAP_SECRET_KEY
+        sync: false
+      - key: TAP_PUBLIC_KEY
+        sync: false
+      - key: TAP_MERCHANT_ID
+        sync: false

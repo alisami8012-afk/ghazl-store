@@ -1,0 +1,38 @@
+// Cloudflare Workers settings (free plan). Deploy: `npx wrangler deploy`, or connect the GitHub repo in the Cloudflare dashboard.
+// Private settings go in the dashboard (Worker → Settings → Variables and Secrets), never here:
+//   ADMIN_EMAILS  – your Gmail, the only account that can open /admin
+//   SMTP_USER     – the store Gmail that sends the codes
+//   SMTP_PASS     – its 16-letter Gmail app password (type: Secret)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ghazlabayas",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "STORE", "class_name": "Store" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+  // The Node-only pieces swapped for Cloudflare versions (see the cloudflare/ folder)
+  "alias": {
+    "express": "./cloudflare/express-lite.js",
+    "compression": "./cloudflare/noop.js",
+    "nodemailer": "./cloudflare/nodemailer-lite.js",
+    "node:sqlite": "./cloudflare/sqlite-do.js",
+    "fs": "./cloudflare/fs-do.js"
+  },
+  "define": { "__dirname": "\"/app\"" },
+  "vars": {
+    "NODE_ENV": "production",
+    "PW_COST": "4096"
+  },
+  // Keep the private settings you add in the dashboard when a new version is deployed
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}
