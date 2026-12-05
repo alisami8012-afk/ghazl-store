@@ -86,7 +86,7 @@ window.I18N = {
     reset_sub2: 'اكتبي رقم هاتفك أو إيميلك ونرسل لك رمز لتغيير كلمة المرور',
     order_phone: 'رقم الهاتف للتواصل والتوصيل', order_phone_hint: 'المندوب يتصل على هذا الرقم',
     err_phone_required: 'اكتبي رقم الهاتف (8 أرقام) — ضروري للتوصيل', err_sms_failed: 'تعذر إرسال الرسالة، حاولي بعد قليل',
-    err_sms_unavailable: 'التسجيل برقم الهاتف غير متاح حالياً — سجلي بالإيميل', err_email_unavailable: 'التسجيل بالإيميل غير متاح حالياً — سجلي برقم الهاتف',
+    err_sms_unavailable: 'التسجيل برقم الهاتف غير متاح حالياً — سجلي بالإيميل', err_email_unavailable: 'التسجيل غير متاح حالياً، حاولي بعد قليل',
     phone_unverified: 'غير مؤكد', phone_verified: 'مؤكد ✓', no_email: 'ما في إيميل في حسابك',
   },
   en: {
@@ -167,7 +167,7 @@ window.I18N = {
     reset_sub2: 'Enter your phone number or email and we’ll send you a code',
     order_phone: 'Phone number for delivery', order_phone_hint: 'The driver will call this number',
     err_phone_required: 'Enter your phone number (8 digits) — needed for delivery', err_sms_failed: 'Could not send the SMS, try again shortly',
-    err_sms_unavailable: 'Phone sign-up isn’t available right now — please use your email', err_email_unavailable: 'Email sign-up isn’t available right now — please use your phone number',
+    err_sms_unavailable: 'Phone sign-up isn’t available right now — please use your email', err_email_unavailable: 'Sign-up isn’t available right now, please try again shortly',
     phone_unverified: 'not verified', phone_verified: 'verified ✓', no_email: 'No email on your account',
   },
 };

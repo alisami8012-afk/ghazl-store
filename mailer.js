@@ -4,9 +4,11 @@ const { getSettings } = require('./db');
 
 function config() {
   const s = getSettings();
-  const user = process.env.SMTP_USER || s.smtp_user;
+  const user = (process.env.SMTP_USER || s.smtp_user || '').trim();
   const host = process.env.SMTP_HOST || s.smtp_host || (/@(gmail|googlemail)\.com$/i.test(user || '') ? 'smtp.gmail.com' : '');
-  const pass = process.env.SMTP_PASS || s.smtp_pass;
+  let pass = process.env.SMTP_PASS || s.smtp_pass;
+  // Gmail shows app passwords as "abcd efgh ijkl mnop" — the spaces aren't part of it
+  if (pass && /gmail\.com$/i.test(host)) pass = pass.replace(/\s+/g, '');
   if (!host || !user || !pass) return null;
   const port = Number(process.env.SMTP_PORT || s.smtp_port) || 465;
   return { host, port, secure: port === 465, auth: { user, pass }, from: process.env.MAIL_FROM || s.mail_from || user };
